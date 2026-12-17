@@ -1,8 +1,28 @@
-# P4-CAN Universal Unlock v3.29.3 BETA
+# P4-CAN Universal Unlock v3.35.3
 
 The ultimate solution for accessing all features using an ESP32-P4/C6 board + 3 × SN65HVD230 CAN transceivers.
 
-All features of T2CAN-Universal Unlock are included, plus the nag-killer.
+DOESN'T WORK CORRECTLY BEFORE 2026.20 Update
+
+[Dashboard Simulation](https://06066060606060.github.io/T-Unleash_APP/dashboard_demo.html)  
+[仪表板模拟](https://06066060606060.github.io/T-Unleash_APP/dashboard_demo.zh-CN.html)
+
+**Update 3.35.3**  
+- Added Lighting option (Experimental)  
+- Added Fix R79 injection error after AP disengage/reengage.  
+- 
+**Update 3.35.2**
+- Added GPIO Settings.
+- Added Battery Preheating Beta.
+- Added experimental SmartShift feature from github.com/kl79613/P4Can-automatic-shifting
+- Add FSD visualisation settings. (This will block AP & cause some autopark error!)  
+- Added the S3XY action FSD Visualisation.
+- Added Service mode entry.
+- Organized settings for a better overview
+- Added S3XY actions AP Lane Change
+- Added zh-CN Variant
+  and many more improvements check the changelog.
+
 
 **Highlights:**
 
@@ -30,12 +50,19 @@ Multiple operating modes supporting five vehicle profiles for Model 3/Y/YL.
 
 | Physical bus | Controller | TX | RX |
 | --- | --- | --- | --- |
-| CAN 1 BODY | TWAI 0 | GPIO20 | GPIO21 |
-| CAN 2 CHASSIS | TWAI 1 | GPIO22 | GPIO23 |
-| CAN 3 PARTY | TWAI 2 | GPIO26 | GPIO27 |
+| CAN 1 BODY | CAN 1 | GPIO20 | GPIO21 |
+| CAN 2 CHASSIS | CAN 2 | GPIO22 | GPIO23 |
+| CAN 3 PARTY | CAN 3 | GPIO26 | GPIO27 |
+
+**For Model Y/YL after April 2026:**(Use YL Profile)  
+| Physical bus | Controller | TX | RX |
+| --- | --- | --- | --- |
+| CAN 1 VH | CAN 1 | GPIO20 | GPIO21 |
+| CAN 2 BODY | CAN 2 | GPIO22 | GPIO23 |
+| CAN 3 PARTY | CAN 3 | GPIO26 | GPIO27 |
 
 <p align="left">
-  <img width="718" alt="ESP32-P4 wiring diagram" src="https://github.com/user-attachments/assets/7cbf03c8-ebb4-41c9-b624-cad1b8879684">
+  <img width="300" alt="697721141-7cbf03c8-ebb4-41c9-b624-cad1b8879684" src="https://github.com/user-attachments/assets/68148b49-c256-4757-8ce5-80724e55a58d" />
 </p>
 
 ### Recommended hardware setup
@@ -48,7 +75,7 @@ Recommended setup for maximum performance and stability:
 
 <p align="left">
   <img width="165" alt="SN65HVD230 high-speed mode configuration" src="https://github.com/user-attachments/assets/de1fab24-3905-4dbf-b603-205c5784e361">
-   <img width="500" alt="ESP32-P4 board" src="https://github.com/user-attachments/assets/b2f7f3c3-9c50-4bff-a29d-fbed4a528866">
+   <img width="200" alt="ESP32-P4 board" src="https://github.com/user-attachments/assets/b2f7f3c3-9c50-4bff-a29d-fbed4a528866">
 </p>
 
 Hardware links:
@@ -63,13 +90,18 @@ Use Arduino-ESP32 3.3.12 with the following settings:
 - Board: `ESP32P4 Dev Module`
 - Chip variant: **Check your chip revision**
 - Flash size: 32 MB
-- Partition scheme: `app5M_fat24M_32MB`
+- Partition scheme: `app3M_fat16M_16MB`
 - PSRAM: enabled
 - USB mode: Hardware CDC/JTAG
 - CDC on boot: enabled
 
+postv3:
 ```text
-esp32:esp32:esp32p4:ChipVariant=postv3,FlashSize=32M,PartitionScheme=app5M_fat24M_32MB,PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,FlashMode=qio
+esp32:esp32:esp32p4:ChipVariant=postv3,FlashSize=32M,PartitionScheme=app3M_fat9M_16MB,PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,FlashMode=qio
+```
+prev3:
+```text
+esp32:esp32:esp32p4:ChipVariant=prev3,FlashSize=32M,PartitionScheme=app3M_fat9M_16MB,PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,FlashMode=qio
 ```
 
 ### Chip revision
@@ -77,14 +109,14 @@ esp32:esp32:esp32p4:ChipVariant=postv3,FlashSize=32M,PartitionScheme=app5M_fat24
 Check your ESP32-P4 chip revision and build with correct settings: **V1.X or V3.X**.
 
 <p align="left">
-  <img width="295" alt="ESP32-P4 chip revision reference" src="https://github.com/user-attachments/assets/31ea6408-9702-4741-8c8c-eb6e9a7402b7">
-   <img width="309" alt="ESP32-P4 revision screenshot" src="https://github.com/user-attachments/assets/fd9561af-b6ea-43ff-9279-cd1bedd10084">
+  <img width="150" alt="ESP32-P4 chip revision reference" src="https://github.com/user-attachments/assets/31ea6408-9702-4741-8c8c-eb6e9a7402b7">
+   <img width="150" alt="ESP32-P4 revision screenshot" src="https://github.com/user-attachments/assets/fd9561af-b6ea-43ff-9279-cd1bedd10084">
 </p>
 
 
 ## ☕ Support the Project
 
-<p align="center">
+<p align="left">
   <a href="https://tesla-mods.fkey.id/">
     <img height="30" alt="Donate with Crypto" src="https://img.shields.io/badge/Crypto-Donate-F7931A?style=for-the-badge&amp;logo=bitcoin&amp;logoColor=white">
   </a>
@@ -96,11 +128,11 @@ Check your ESP32-P4 chip revision and build with correct settings: **V1.X or V3.
   </a>
 </p>
 
-<p align="center">
-  欢迎请作者喝杯咖啡，助力后续更新～
-</p>
+  **各位，开发这个很不容易，费了好大劲，请大家适当赞赏，让我有持续更新的动力**  
+<p align="left">
+<img width="250" alt="368" src="https://github.com/user-attachments/assets/003791f1-f670-44b9-8728-73e8b48a24a6" />
 
-<img width="279" alt="mm_facetoface_collect_qrcode_1794996343698 (2)" src="https://github.com/user-attachments/assets/d0f08d38-7117-4460-a802-a78bcadeba69" />
+</p>
 
 
 ## Discord
